@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-labelledby="title desc">
+  <title id="title">Portrait placeholder</title>
+  <desc id="desc">Soft abstract botanical shapes in muted plum and warm cream, awaiting an owner-approved portrait.</desc>
+  <rect width="520" height="520" rx="260" fill="#eee7ee"/>
+  <circle cx="260" cy="250" r="152" fill="#f7f3ed"/>
+  <path d="M259 385c-2-75 3-143 24-210" fill="none" stroke="#775b22" stroke-linecap="round" stroke-width="4"/>
+  <path d="M276 248c-55-1-88-29-85-70 40-3 72 22 85 70Zm-12 57c45-6 71-32 68-66-34 2-59 25-68 66Z" fill="#b7a16d"/>
+  <path d="M184 385c16-34 42-51 76-51 34 0 60 17 76 51" fill="none" stroke="#4b344d" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="260" cy="260" r="178" fill="none" stroke="#b7a16d" stroke-dasharray="2 12" stroke-linecap="round" stroke-width="2"/>
+</svg>

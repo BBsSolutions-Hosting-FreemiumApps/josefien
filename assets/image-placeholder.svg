@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Image placeholder - owner licensed image required">
+  <defs>
+    <linearGradient id="imageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f0e8ff"/>
+      <stop offset="100%" style="stop-color:#d8c8ff"/>
+    </linearGradient>
+    <linearGradient id="imageGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e8d5ff"/>
+      <stop offset="100%" style="stop-color:#c49cff"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect x="0" y="0" width="400" height="300" rx="12" fill="#faf8f5" stroke="#e0d8ff" stroke-width="2"/>
+  
+  <!-- Main shape -->
+  <rect x="50" y="50" width="300" height="200" rx="8" fill="url(#imageGrad)" opacity="0.6"/>
+  
+  <!-- Decorative elements -->
+  <rect x="70" y="70" width="260" height="20" rx="4" fill="url(#imageGrad2)" opacity="0.4"/>
+  <rect x="70" y="100" width="180" height="20" rx="4" fill="url(#imageGrad2)" opacity="0.4"/>
+  <rect x="70" y="130" width="220" height="20" rx="4" fill="url(#imageGrad2)" opacity="0.4"/>
+  <rect x="70" y="160" width="200" height="20" rx="4" fill="url(#imageGrad2)" opacity="0.4"/>
+  
+  <!-- Placeholder text -->
+  <text x="200" y="160" text-anchor="middle" fill="#6b4a8c" font-size="14" font-family="Georgia, serif">[OWNER-LICENSED IMAGE]</text>
+  <text x="200" y="180" text-anchor="middle" fill="#8a6ba8" font-size="12" font-family="Georgia, serif">Replace with licensed image</text>
+  
+  <!-- Corner decoration -->
+  <circle cx="380" cy="40" r="6" fill="#c49cff" opacity="0.6"/>
+  <circle cx="380" cy="260" r="6" fill="#c49cff" opacity="0.6"/>
+  <circle cx="20" cy="40" r="6" fill="#c49cff" opacity="0.6"/>
+  <circle cx="20" cy="260" r="6" fill="#c49cff" opacity="0.6"/>
+</svg>

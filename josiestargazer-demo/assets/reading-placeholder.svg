@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="title desc">
+  <title id="title">Image placeholder</title>
+  <desc id="desc">A quiet tabletop with a cup and a small stack of blank cards; placeholder for an owner-licensed image.</desc>
+  <rect width="480" height="360" rx="6" fill="#eee7ee"/>
+  <path d="M0 259h480v101H0z" fill="#e1d6dc"/>
+  <path d="M124 213h146l-12 23H136z" fill="#fffdfa" stroke="#4b344d" stroke-width="2"/>
+  <path d="M137 187h130l-7 26H143z" fill="#f7f3ed" stroke="#4b344d" stroke-width="2"/>
+  <path d="M176 136h81c0 25-6 44-14 54h-54c-8-10-13-29-13-54Z" fill="#fffdfa" stroke="#4b344d" stroke-width="2"/>
+  <path d="M257 146h12c13 0 16 22 4 29h-13" fill="none" stroke="#4b344d" stroke-width="3"/>
+  <path d="M204 121c-8-13 9-17 1-30m24 30c-8-13 9-17 1-30" fill="none" stroke="#775b22" stroke-linecap="round" stroke-width="2"/>
+  <circle cx="356" cy="177" r="30" fill="#f7f3ed" stroke="#b7a16d" stroke-width="2"/>
+  <path d="M355 159v18l12 8" fill="none" stroke="#775b22" stroke-linecap="round" stroke-width="2"/>
+</svg>

@@ -3,7 +3,7 @@
 Lokale, tweetalige kernsite (NL + EN) voor Josie Stargazer, gebouwd op branch `kernsite-mix-demo`.
 Deze versie combineert de visuele vormgeving, design tokens en componenten uit de eerdere demo (`132abab`) met de authentieke teksten en originele foto's van Josie's website (`https://josiestargazer.wordpress.com/`).
 
-**Niets staat live.** Er is niet gedeployd, niet gepusht naar GitHub en er is geen DNS gewijzigd.
+**Testsite:** op 12 november 2026 is deze branch gedeployd naar de bestaande Netlify-testsituatie <http://voluble-tiramisu-4bd43a.netlify.app> (uitsluitend de sitebestanden, gepubliceerd vanuit `site-dist/`). Josies eigen domein en DNS zijn onaangetast, GitHub Pages is niet gewijzigd, en alle pagina's dragen nog `noindex, nofollow` tot de site bewust live gaat.
 
 ## Lokaal openen en bekijken
 

@@ -1,0 +1,4 @@
+# Publicatiemap voor handmatige deploys: alleen de sitebestanden,
+# geen bronmateriaal, documenten of opdrachtbestanden.
+[build]
+  publish = "site-dist"

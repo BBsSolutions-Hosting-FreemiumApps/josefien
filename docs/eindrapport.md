@@ -2,7 +2,7 @@
 
 Datum: 12 november 2026  
 Branch: `kernsite-mix-demo` (afgeleid van `kernsite-oude-inhoud` @ `7322b34`)  
-Status: **afgerond, 100% lokaal** — niet gepusht naar GitHub, niet gemerged met `main`, niet gedeployd.
+Status: **afgerond** — branch gepusht naar `origin/kernsite-mix-demo`; gedeployd naar de bestaande Netlify-testsituatie `voluble-tiramisu-4bd43a.netlify.app` (op uitdrukkelijk verzoek van Ben, 12 november 2026). Niet gemerged met `main`, Josies domein en DNS onaangetast, `noindex, nofollow` staat nog op alle pagina's.
 
 ---
 
@@ -71,6 +71,27 @@ Een verfijnde, tweetalige statische kernsite waarin de sterke kanten van de twee
    - `node --check app.js` zonder waarschuwingen of fouten geslaagd.
    - Formuliervalidatie (`checkValidity()`, `reportValidity()`), honeypot-bescherming en query parameter pre-selectie (`?sessie=...`) geverifieerd.
 5. **Veiligheidsafspraken**:
-   - Geen bestanden gepusht naar GitHub.
-   - Geen merge met `main`.
-   - `josefien-mix-prompt.md`, `josefien-kernsite-prompt.md`, `.env`, `concepts_brief.md` en `docs/designs/` zijn uitgesloten via `.gitignore`.
+   - Branch `kernsite-mix-demo` gepusht naar GitHub (op verzoek van Ben); `main` niet gewijzigd, geen merge.
+   - `josefien-mix-prompt.md`, `josefien-kernsite-prompt.md`, `.env`, `concepts_brief.md` en `docs/designs/` zijn uitgesloten via `.gitignore`; `site-dist/` en `.netlify/` eveneens.
+
+---
+
+## 4. Deploy naar Netlify (12 november 2026, op verzoek van Ben)
+
+- Doel: de bestaande Netlify-projectsite **voluble-tiramisu-4bd43a**
+  (`http://voluble-tiramisu-4bd43a.netlify.app`), dev-plan, géén custom domein —
+  dus Josies eigen domein, DNS en `main` blijven onaangetast. GitHub Pages is
+  niet gewijzigd.
+- Wat er gedept is: uitsluitend de sitebestanden. Via `netlify.toml` wordt de
+  publicatiemap `site-dist/` (kopie van `index.html`, `styles.css`, `app.js`,
+  `assets/`, `nl/`, `en/`) uitgerold; `bron/`, `docs/`, README, zip-bestand en
+  de promptbestanden zitten niet in de publicatiemap.
+- Verificatie na deploy (deployId `6af5004a6a7f7092287e196b`, state ready):
+  - 13 pagina's + `styles.css` + `app.js` + hoofd- en archieffoto's: allemaal
+    HTTP 200 en de juiste mixinhoud (prijzen met voorbehoud, donatiekaart,
+    conceptbanner).
+  - Op de live testsite geven `josefien-mix-prompt.md`,
+    `josefien-kernsite-prompt.md`, `bron/oude-site/inhoud.md`,
+    `docs/eindrapport.md`, `oude-site.zip` en `README.md` allemaal HTTP 404:
+    niets buiten de sitebestanden is gepubliceerd.
+  - `noindex, nofollow` staat nog op alle pagina's, tot bewust live gang.

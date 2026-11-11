@@ -12,3 +12,7 @@ secrets/
 
 # Zip met bronmateriaal (al uitgepakt naar bron/oude-site/)
 oude-site.zip
+
+# Deploy: publicatiemap en Netlify-linkbestand (staat nooit in git)
+site-dist/
+.netlify/

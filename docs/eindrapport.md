@@ -57,6 +57,16 @@ Een verfijnde, tweetalige statische kernsite waarin de sterke kanten van de twee
    - Alle 13 HTML-bestanden bevatten de zichtbare banner `.demo-banner`: *"Concept — er wordt niets verstuurd."* / *"Concept — no requests are sent."*.
 3. **Links en bronbestanden**:
    - Geautomatiseerde controle uitgevoerd op alle interne `href`- en `src`-attributen over alle 13 bestanden: 0 gebroken verwijzingen.
+3b. **Lokale servertest (12 november 2026, herhaald)**:
+   - `python -m http.server 8080 --bind 127.0.0.1` gestart vanuit de JOSEFien-map.
+   - Alle 13 pagina's + 2 varianten met query-parameter
+     (`nl/contact.html?sessie=hoopdance`, `en/contact.html?sessie=meditatie`)
+     getest met `curl`: 15/15 maal HTTP 200 met volledige HTML (sluitende
+     `</html>`).
+   - Spot-check van `assets/img_7761.jpg`, `assets/20200902_132150.jpg`,
+     `assets/zen-2040340_1920.jpg`, `styles.css` en `app.js`: allemaal HTTP 200.
+   - Na de test is alleen het opgestarte serverproces gestopt (gericht op het
+     proces-ID, geen brede `taskkill` op python.exe).
 4. **JavaScript syntaxis & functionaliteit**:
    - `node --check app.js` zonder waarschuwingen of fouten geslaagd.
    - Formuliervalidatie (`checkValidity()`, `reportValidity()`), honeypot-bescherming en query parameter pre-selectie (`?sessie=...`) geverifieerd.

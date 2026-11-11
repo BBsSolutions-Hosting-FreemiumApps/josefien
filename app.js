@@ -1,48 +1,65 @@
-/* Josie Stargazer — kernsite (concept), vanilla JS.
-   Geen netwerkcalls, geen trackers. Taalvoorkeur staat alleen in localStorage van de bezoeker. */
 (function () {
   "use strict";
 
-  var LANG_KEY = "josie-taal";
+  var OPSLAG_SLEUTEL = "josie-taal";
 
-  function bewaarTaal(taal) {
-    try {
-      window.localStorage.setItem(LANG_KEY, taal);
-    } catch (e) {
-      /* localStorage niet beschikbaar: dan zonder geheugen werken. */
-    }
+  // Sla taalkeuze op wanneer iemand op een taallink klikt
+  var taalLinks = document.querySelectorAll("[data-set-lang]");
+  for (var i = 0; i < taalLinks.length; i++) {
+    taalLinks[i].addEventListener("click", function (e) {
+      var gekozenTaal = e.currentTarget.getAttribute("data-set-lang");
+      if (gekozenTaal === "nl" || gekozenTaal === "en") {
+        try {
+          window.localStorage.setItem(OPSLAG_SLEUTEL, gekozenTaal);
+        } catch (err) {
+          // localStorage kan uitstaan; negeren
+        }
+      }
+    });
   }
 
-  /* Taalkeuze onthouden bij klikken op de taalwisselaar. */
-  document.querySelectorAll("[data-taal]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      bewaarTaal(link.getAttribute("data-taal"));
-    });
-  });
+  // Vul op de contactpagina het sessie-keuzeveld vooraf in als ?sessie=... in de URL staat
+  try {
+    var zoekParams = new URLSearchParams(window.location.search);
+    var gekozenSessie = zoekParams.get("sessie");
+    if (gekozenSessie) {
+      var sessieSelect =
+        document.getElementById("soort-sessie") ||
+        document.getElementById("session-type");
+      if (sessieSelect) {
+        for (var j = 0; j < sessieSelect.options.length; j++) {
+          if (sessieSelect.options[j].value === gekozenSessie) {
+            sessieSelect.selectedIndex = j;
+            break;
+          }
+        }
+      }
+    }
+  } catch (err) {
+    // URLSearchParams niet ondersteund; negeren
+  }
 
-  /* Contactformulier: alleen lokale testdoorgang, niets wordt verstuurd. */
-  var form = document.querySelector("[data-conceptformulier]");
-  if (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
+  // Formulier-afhandeling op de contactpagina's (geen netwerkverkeer, wel HTML5-validatie)
+  var formulier = document.querySelector("[data-aanvraagformulier]");
+  if (formulier) {
+    formulier.addEventListener("submit", function (e) {
+      e.preventDefault();
 
-      /* Honeypot-veld: als een bot het onzichtbare veld invult, gewoon niets doen. */
-      var honeypot = form.querySelector("[data-honeypot]");
-      if (honeypot && honeypot.value) {
+      // Honeypot-controle
+      var honeypot = formulier.querySelector('input[name="website"]');
+      if (honeypot && honeypot.value.trim() !== "") {
         return;
       }
 
-      /* novalidate staat aan, dus de browser controleert niet zelf: controleer
-         hier de verplichte velden (soort sessie, naam, geldig e-mailadres,
-         privacy-checkbox). Bij fouten de validatie tonen en op de pagina
-         blijven — er wordt niets verstuurd. */
-      if (!form.checkValidity()) {
-        form.reportValidity();
+      if (!formulier.checkValidity()) {
+        formulier.reportValidity();
         return;
       }
 
-      var doelpagina = form.getAttribute("data-bedanktpagina") || "bedankt.html";
-      window.location.assign(doelpagina);
+      var doel = formulier.getAttribute("data-bedanktpagina");
+      if (doel) {
+        window.location.assign(doel);
+      }
     });
   }
 })();

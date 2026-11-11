@@ -1,5 +1,8 @@
 # Opdrachtbestand voor deze klus — niet committen
 josefien-kernsite-prompt.md
+josefien-mix-prompt.md
+concepts_brief.md
+docs/designs/
 
 # Geheimen en sleutels — nooit committen
 .env

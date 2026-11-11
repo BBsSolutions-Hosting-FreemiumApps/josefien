@@ -1,138 +1,242 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact — Josie Stargazer</title>
-  <meta name="description" content="Email Josie Stargazer for readings, meditation and walks: stargazerjosie@gmail.com.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Contact &amp; request a session — Josie Stargazer</title>
+  <meta name="description" content="Request a reading, meditation, or outdoor walk with Josie Stargazer. No automated booking or checkout; Josie confirms every request personally.">
   <link rel="alternate" hreflang="nl" href="../nl/contact.html">
-  <link rel="alternate" hreflang="en" href="../en/contact.html">
-  <link rel="alternate" hreflang="x-default" href="../en/contact.html">
+  <link rel="alternate" hreflang="en" href="contact.html">
   <link rel="stylesheet" href="../styles.css">
-  <script src="../app.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="demo-banner" role="note">
+    Concept — no requests are sent.
+  </div>
 
   <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">
-        <strong>Josie Stargazer</strong>
-        <span class="merk">Heal · Play · Share</span>
-      </a>
-      <nav class="main-nav" aria-label="Main menu">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="offerings.html">Offerings</a></li>
-          <li><a href="about-josie.html">About Josie</a></li>
-          <li><a href="contact.html" aria-current="page">Contact</a></li>
-        </ul>
-      </nav>
-      <p class="lang-switch">
-        <span lang="en">EN</span>
-        <a href="../nl/contact.html" data-taal="nl" lang="nl">NL</a>
-      </p>
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="wordmark" href="index.html">Josie Stargazer</a>
+        <span class="brand-story">Heal · Play · Share</span>
+      </div>
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="offerings.html">Offerings</a>
+          <a href="about-josie.html">About Josie</a>
+          <a href="contact.html" aria-current="page">Contact</a>
+        </nav>
+        <div class="lang-switch" aria-label="Language selector">
+          <a href="../nl/contact.html" data-set-lang="nl" lang="nl">NL</a>
+          <a href="contact.html" data-set-lang="en" aria-current="true" lang="en">EN</a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main id="main-content" class="wrap">
-    <h1>Contact</h1>
+  <main id="main-content">
+    <section class="request-section" aria-labelledby="contact-title">
+      <div class="container request-layout">
+        <div>
+          <p class="eyebrow">Contact &amp; requests</p>
+          <h1 id="contact-title">Request a session</h1>
+          <p class="lead">
+            Would you like to request a reading, meditation, or outdoor walk, or are you unsure which format fits best? Leave a short note below or email Josie directly.
+          </p>
+          <p>
+            <strong>Choose → Request → Josie confirms:</strong> sending a request does not schedule an appointment automatically and nothing is paid on this website. Josie replies personally to agree on the time, format, and current price together.
+          </p>
 
-    <section aria-labelledby="kop-details">
-      <h2 id="kop-details">How to reach me</h2>
-      <div class="contact-details">
-        <address>
-          <strong>Josie Stargazer</strong><br>
-          Email: <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a><br>
-          Facebook and Instagram: @josiestargazer<br>
-          Payments: through Paypal or Tikkie
-        </address>
-        <p class="concept-note">
-          Feel free to contact me ❤
-        </p>
+          <div class="contact-card-list">
+            <div class="contact-detail-box">
+              <h3>Direct contact</h3>
+              <p>
+                Email: <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a>
+              </p>
+            </div>
+
+            <div class="contact-detail-box">
+              <h3>Social channels &amp; donation-based sessions</h3>
+              <ul>
+                <li><strong>Instagram:</strong> @josiestargazer</li>
+                <li><strong>YouTube:</strong> link to follow, to be confirmed</li>
+                <li><strong>Facebook:</strong> link to follow, to be confirmed</li>
+              </ul>
+              <p style="margin-top: 0.5rem;">
+                For those with lower incomes, sessions are available on a donation basis via Instagram or YouTube (arranged directly with Josie, not through this request form).
+              </p>
+            </div>
+
+            <div class="contact-detail-box">
+              <h3>Payment after confirmation</h3>
+              <p>
+                Only after Josie has personally confirmed your request will you arrange payment together (for example via PayPal or Tikkie). No payments take place on this site.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="request-panel">
+          <h2>Request form (concept)</h2>
+          <p class="sensitive-warning" role="note">
+            Please note: do not share medical records or highly sensitive personal data in this form. A brief description of what you would like to look into is enough.
+          </p>
+
+          <form data-aanvraagformulier data-bedanktpagina="thank-you.html" action="thank-you.html" method="get">
+            <div class="hp-veld" aria-hidden="true">
+              <label for="website">Leave this field empty</label>
+              <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="field">
+              <label for="session-type">Which offering speaks to you? *</label>
+              <select id="session-type" name="sessie" required>
+                <option value="">Select an offering…</option>
+                <option value="reading-videocall">01 · Reading via video call (€77 — Josie confirms this herself)</option>
+                <option value="reading-video">02 · Short prerecorded video reading 1–3 cards (€7.77 — Josie confirms this herself)</option>
+                <option value="reading-live">03 · Face-to-face reading in the Netherlands (€77 — Josie confirms this herself)</option>
+                <option value="meditatie">04 · Meditation (price to be confirmed by Josie)</option>
+                <option value="wandeling-coaching">05 · Outdoor walk with reading/coaching (price to be confirmed by Josie)</option>
+                <option value="hoopdance">06 · Hoopdance as a supportive tool (price to be confirmed by Josie)</option>
+                <option value="overleg">Not sure yet / would like to discuss first</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="where">Preferred format / location *</label>
+              <select id="where" name="waar" required>
+                <option value="">Choose your preference…</option>
+                <option value="videocall">Online via video call (worldwide)</option>
+                <option value="video-opname">Prerecorded video (worldwide)</option>
+                <option value="nederland">In person / outdoors in the Netherlands</option>
+                <option value="in-overleg">Open / to be discussed</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="time-of-day">Preferred day, time of day, or time zone</label>
+              <input
+                type="text"
+                id="time-of-day"
+                name="dagdeel"
+                placeholder="E.g. weekday mornings, plus your time zone if outside the Netherlands"
+              >
+            </div>
+
+            <div class="field">
+              <label for="name">Your name *</label>
+              <input type="text" id="name" name="naam" autocomplete="name" required>
+            </div>
+
+            <div class="field">
+              <label for="email">Your email address *</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+
+            <div class="field">
+              <label for="note">Short note or question (optional)</label>
+              <textarea
+                id="note"
+                name="notitie"
+                rows="4"
+                placeholder="What would you like to explore or what question is on your mind?"
+              ></textarea>
+              <p class="field-hint">
+                In this concept version nothing is sent; submitting shows a preview of the confirmation page.
+              </p>
+            </div>
+
+            <div class="checkbox-field">
+              <input type="checkbox" id="consent" name="toestemming" required>
+              <label for="consent">
+                I understand that this is a non-binding request, that sessions do not replace medical or psychological care, and that my details will only be used to reply (see <a href="privacy.html">privacy</a>). *
+              </label>
+            </div>
+
+            <button type="submit" class="button button-primary">
+              Preview request (concept)
+            </button>
+          </form>
+        </div>
       </div>
     </section>
 
-    <section aria-labelledby="kop-form">
-      <h2 id="kop-form">What kind of session do you like to plan with me?</h2>
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Practical</p>
+          <h2 id="faq-title">Frequently asked questions</h2>
+        </div>
 
-      <div class="concept-note" role="note">
-        <strong>Concept — nothing is sent.</strong>
-        After a test run the confirmation appears; Josie will confirm a real request herself, later.
+        <div class="faq-grid">
+          <details>
+            <summary>Does a request confirm an appointment?</summary>
+            <p>
+              No. Sending the form is simply a calm request. An appointment is only confirmed once Josie has replied personally and you have agreed on a date and format together.
+            </p>
+          </details>
+
+          <details>
+            <summary>Can I request an online session from outside the Netherlands?</summary>
+            <p>
+              Yes. Video call readings, short prerecorded video readings, and online meditations can be requested from anywhere in the world, in English or Dutch.
+            </p>
+          </details>
+
+          <details>
+            <summary>What does a session cost?</summary>
+            <p>
+              From earlier notes: €7.77 for a short prerecorded video reading (1 to 3 cards) and €77 for a 30 to 60 minute session (in person or via video call). Donation-based options are also possible for people with lower incomes. Josie always confirms the current amount herself beforehand; no payment is taken on this site.
+            </p>
+          </details>
+
+          <details>
+            <summary>Are there donation-based sessions?</summary>
+            <p>
+              Yes, for people with lower incomes, sessions on a donation basis are possible in consultation via Instagram (@josiestargazer) or YouTube (link to follow, to be confirmed). This is arranged directly with Josie rather than through the request form.
+            </p>
+          </details>
+
+          <details>
+            <summary>What happens to information I enter here?</summary>
+            <p>
+              In this concept version, nothing is sent or stored at all. Read our <a href="privacy.html">privacy page</a> to see how we handle your details with care and without tracking cookies once live.
+            </p>
+          </details>
+        </div>
       </div>
-
-      <form class="form-grid" data-conceptformulier data-bedanktpagina="thank-you.html" novalidate>
-        <div>
-          <label for="session-type">Type of session <span aria-hidden="true">*</span></label>
-          <select id="session-type" name="session-type" required>
-            <option value="">Choose a type of session</option>
-            <option value="reading-videocall">Reading via videocall</option>
-            <option value="reading-pre-recorded">Reading, pre recorded video</option>
-            <option value="reading-face-to-face">Reading face to face (Netherlands)</option>
-            <option value="meditation">Meditation</option>
-            <option value="walk">Walk with reading/coaching</option>
-            <option value="hoopdance">Hoopdance</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="where">Where</label>
-          <select id="where" name="where">
-            <option value="online">Online, through videocall</option>
-            <option value="netherlands">In the Netherlands (face to face or walk)</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="time-of-day">Preferred time of day</label>
-          <select id="time-of-day" name="time-of-day">
-            <option value="no-preference">No preference</option>
-            <option value="morning">Morning</option>
-            <option value="afternoon">Afternoon</option>
-            <option value="evening">Evening</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="name">Name <span aria-hidden="true">*</span></label>
-          <input type="text" id="name" name="name" autocomplete="name" required>
-        </div>
-
-        <div>
-          <label for="email">Email address <span aria-hidden="true">*</span></label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-        </div>
-
-        <div>
-          <label for="note">Short note</label>
-          <span class="hint">Please do not put sensitive personal data in this field.</span>
-          <textarea id="note" name="note"></textarea>
-        </div>
-
-        <div class="honeypot" aria-hidden="true">
-          <label for="company">Do not fill in this field</label>
-          <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" data-honeypot>
-        </div>
-
-        <p class="privacy-check">
-          <input type="checkbox" id="privacy" name="privacy" required>
-          <label for="privacy">
-            I agree with the <a href="privacy.html">privacy notice (concept)</a>. <span aria-hidden="true">*</span>
-          </label>
-        </p>
-
-        <div>
-          <button class="btn" type="submit">Send (concept)</button>
-        </div>
-      </form>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>Copyright 2026 Josie Stargazer – All rights reserved</p>
-      <p><a href="privacy.html">Privacy (concept)</a> · <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a></p>
+    <div class="container footer-grid">
+      <div>
+        <strong class="wordmark">Josie Stargazer</strong>
+        <p>Heal · Play · Share — Personal readings, meditation and guidance in nature.</p>
+        <p>
+          Email: <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a> · Instagram: @josiestargazer
+        </p>
+      </div>
+      <div>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="offerings.html">Offerings</a></li>
+          <li><a href="about-josie.html">About Josie</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="../nl/contact.html" data-set-lang="nl" lang="nl">Nederlands</a></li>
+        </ul>
+      </div>
+      <p class="footer-boundary">
+        Sessions are intended for personal reflection and relaxation and do not replace medical or psychological care.
+      </p>
     </div>
   </footer>
+
+  <script src="../app.js"></script>
 </body>
 </html>

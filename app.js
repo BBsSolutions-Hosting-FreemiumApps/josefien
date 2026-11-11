@@ -32,6 +32,15 @@
         return;
       }
 
+      /* novalidate staat aan, dus de browser controleert niet zelf: controleer
+         hier de verplichte velden (soort sessie, naam, geldig e-mailadres,
+         privacy-checkbox). Bij fouten de validatie tonen en op de pagina
+         blijven — er wordt niets verstuurd. */
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
       var doelpagina = form.getAttribute("data-bedanktpagina") || "bedankt.html";
       window.location.assign(doelpagina);
     });

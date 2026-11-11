@@ -88,3 +88,35 @@ Aanvullende statische controle: alle interne `href`/`src`-verwijzingen in de
 - Teksten en prijzen laten bevestigen door Josie.
 - Overschakelen naar WordPress; deze kernsite dient daarbij als referentie.
 - Deploy pas na bevestiging — er staat niets live.
+
+---
+
+## Naslag: formuliercheck hersteld (tweede ronde)
+
+**Probleem.** Het contactformulier (`nl/contact.html` en `en/contact.html`)
+staat op `novalidate`, maar het oude JavaScript ging na `preventDefault` direct
+naar de bedankpagina. Een lege testdoorgang kwam zo alsnog op
+`bedankt.html` / `thank-you.html` terecht.
+
+**Herstel (`app.js`).** Na `preventDefault` geldt nu:
+
+1. Honeypot gevuld → stilzwijgend stoppen (bots), niets doen.
+2. Vervolgens de verplichte velden controleren met de Constraint Validation
+   API: soort sessie (select met lege standaardoptie), naam, geldig
+   e-mailadres en de privacy-checkbox — alle vier zitten al als `required`
+   in beide formulieren.
+3. Ongeldig → `form.reportValidity()` toont de native validatie, de bezoeker
+   blijft op de pagina, er wordt niets verstuurd.
+4. Geldig én lege honeypot → doorgang naar de bedankpagina
+   (`data-bedanktpagina` kenmerk).
+
+**Verificatie.**
+
+- Logicatest van de handler (kopie in een DOM-stub): leeg formulier en
+  ongeldig e-mailadres → validatie tonen, geen navigatie; honeypot gevuld →
+  geen navigatie, geen validatie; geldig formulier → navigatie naar
+  `bedankt.html`. Alle gevallen gedragen zich zoals bedoeld.
+- `node --check app.js` → syntaxis geldig.
+- Beide formulieren hebben 4 verplichte velden (`required`).
+- Geen `fetch`, geen netwerk, geen push, geen deploy — alleen lokaal
+  gecommit.

@@ -1,6 +1,7 @@
 window.JOSIE_DEMO_CONFIG = Object.freeze({
   DEMO_MODE: true,
   showUnconfirmedPrices: false,
+  // Pricing from Ben (BBsS) on 2026-11-10, not yet verified with Josie
   prices: Object.freeze({
     faceToFaceReading: {
       amount: 77,
@@ -9,11 +10,19 @@ window.JOSIE_DEMO_CONFIG = Object.freeze({
       verificationStatus: "unconfirmed"
     },
     prerecordedReading: {
-      amount: 7,
+      amount: 7.77,
       currency: "EUR",
       alternativeListing: "US$7.77",
-      sourceListing: "One-card/one-minute reading",
-      verificationStatus: "unconfirmed"
+      sourceListing: "Short prerecorded video reading (1-3 cards)",
+      verificationStatus: "unconfirmed",
+      benNote: "Updated 2026-11-10: €7.77 for short video reading (1-3 cards)"
+    },
+    liveOrVideoCallSession: {
+      amount: 77,
+      currency: "EUR",
+      sourceListing: "Session of 30-60 minutes, live or via videocall",
+      verificationStatus: "unconfirmed",
+      benNote: "Updated 2026-11-10: €77 applies to both live and videocall sessions"
     },
     onlineSession: {
       amountFrom: 7,
@@ -24,6 +33,12 @@ window.JOSIE_DEMO_CONFIG = Object.freeze({
     meditation: {
       sourceListing: "Price on request",
       verificationStatus: "unconfirmed"
+    },
+    donationBased: {
+      currency: "Donation",
+      sourceListing: "For low incomes via Instagram and YouTube",
+      verificationStatus: "unconfirmed",
+      benNote: "Updated 2026-11-10: Donation-based sessions available"
     }
   }),
   integrations: Object.freeze({
@@ -32,5 +47,15 @@ window.JOSIE_DEMO_CONFIG = Object.freeze({
     analytics: false,
     externalFaq: false,
     requestEndpoint: false
-  })
+  }),
+  // Social media - handles mentioned but not verified
+  // Instagram: @josiestargazer or @josiestargzer (conflicting spelling)
+  // YouTube: mentioned but link not verified
+  socialMedia: Object.freeze({
+    instagram: null,
+    youtube: null,
+    facebook: null
+  }),
+  version: "1.1.0-demo",
+  lastUpdated: "2026-11-11"
 });

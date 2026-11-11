@@ -48,6 +48,15 @@ PY
 
 Result: **PASS** — local HTML structure and asset references were checked after implementation.
 
+
+### Donation Feature
+
+- [ ] Donation-based sessions card added to services
+- [ ] FAQ updated with donation information
+- [ ] Social media links updated (Instagram, YouTube - unverified)
+- [ ] Config updated with donation pricing option
+
+
 ## Manual/browser checks
 
 | Check | Result | Notes |

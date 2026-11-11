@@ -224,8 +224,10 @@
     { match: /\b(format|video call|prerecorded|face.to.face|meditation|group|individual)\b/i, text: "Readings are offered by video call, prerecorded video, or face to face in the Netherlands. Meditation is available individually or in small groups, online or in person. Josie can confirm the right details personally." },
     { match: /\b(international|outside|netherlands|country|online|abroad)\b/i, text: "Online formats can be requested from outside the Netherlands; Josie must confirm availability personally. Face-to-face readings are stated as available in the Netherlands only." },
     { match: /\b(request|book|booking|appointment|availability|confirm)\b/i, text: "A request is only a preference, not an appointment. In a real service, Josie would contact you personally to confirm details and availability. This demo sends nothing." },
+    { match: /\b(price|cost|pricing|€7\.77|€77|rate)\b/i, text: "Prices need to be confirmed by Josie. Based on source information and Ben's input (not yet verified with Josie): €7.77 for a short prerecorded video reading (1-3 cards), €77 for a session (30-60 minutes, live or via videocall). Donation-based sessions are also available for those with lower incomes via Instagram and YouTube. This demo does not take payment." },
     { match: /\b(privacy|data|store|save|sent|personal information)\b/i, text: "This demo keeps what you type in page memory only. It sends nothing, saves no chat history, and a refresh clears the form. Please do not enter sensitive personal information." },
     { match: /\b(contact|email|reach|message)\b/i, text: "You can contact Josie at stargazerjosie@gmail.com. The demo request form itself does not send messages." }
+    { match: /\b(donation|low income)\b/i, text: "Yes, for those with lower incomes, Josie offers sessions on a donation basis via Instagram or YouTube. These are arranged directly with Josie and not through this request form." },
   ];
 
   function answerGuide() {

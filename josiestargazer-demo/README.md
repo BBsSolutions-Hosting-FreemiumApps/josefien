@@ -29,7 +29,7 @@ The form intentionally asks for only a service, format, preferred date/time and 
 - [ ] Approve the biography replacing `[OWNER-APPROVED BIO]`.
 - [ ] Supply and approve a portrait; supply any other image only with confirmed usage rights. Replace the local placeholders and retain accurate alt text.
 - [ ] Confirm which services and formats are currently offered, their delivery details, and online availability outside the Netherlands. Confirm face-to-face readings remain Netherlands-only and provide a location only if approved.
-- [ ] Confirm all current prices and currencies, session durations, any optional ritual, and meditation pricing. Source-listed rates in the config are unconfirmed and hidden by default.
+- [ ] Confirm all current prices and currencies, session durations, any optional ritual, and meditation pricing. Ben provided: €7.77 (short video reading, 1-3 cards), €77 (session, 30-60 min, live/videocall), donation-based for low incomes. Source-listed rates in the config are unconfirmed and hidden by default.
 - [ ] Confirm the contact email and provide the exact Instagram and Facebook profile URLs before enabling social links; do not infer them from the conflicting handles or WordPress archive links.
 - [ ] Approve all public wording and confirm there are no unsupported testimonials, credentials, outcomes, business details, availability, or legal claims.
 - [ ] Complete `[CONTROLLER]`, `[CONTACT]`, `[PROCESSORS]`, `[RETENTION]`, and `[LEGAL BASIS TO VERIFY]` with qualified privacy/legal review. Decide which visitor data is necessary and how it is protected before enabling any real form.

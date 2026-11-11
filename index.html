@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Josie Stargazer — kies je taal / choose your language</title>
+  <meta name="description" content="Josie Stargazer — Natural paths to awaken your souls ambitions. Kies Nederlands of English.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    /* Stuurt door naar de laatst gekozen taal (alleen lokaal, zonder tracking). */
+    (function () {
+      try {
+        var taal = window.localStorage.getItem("josie-taal");
+        if (taal === "en") { window.location.replace("en/index.html"); }
+        else if (taal === "nl") { window.location.replace("nl/index.html"); }
+      } catch (e) { /* zonder localStorage gewoon deze keuzepagina tonen */ }
+    })();
+  </script>
+</head>
+<body>
+  <main class="wrap" style="min-height:60vh; text-align:center; padding-block:4rem 2rem;">
+    <h1>Josie Stargazer</h1>
+    <p style="font-family:Georgia,'Times New Roman',serif; font-style:italic; color:var(--plum);">
+      Natural paths to awaken your souls ambitions
+    </p>
+    <p style="font-size:1.1rem;">
+      <a class="btn" href="nl/index.html" onclick="try{localStorage.setItem('josie-taal','nl')}catch(e){}">Nederlands</a>
+      &nbsp;&nbsp;
+      <a class="btn-secondary" href="en/index.html" onclick="try{localStorage.setItem('josie-taal','en')}catch(e){}">English</a>
+    </p>
+    <p style="color:var(--ink-soft);">Concept — deze site staat nergens live.</p>
+  </main>
+</body>
+</html>

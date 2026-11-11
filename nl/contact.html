@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Josie Stargazer</title>
+  <meta name="description" content="Mail Josie Stargazer voor readings, meditatie en wandelingen: stargazerjosie@gmail.com.">
+  <link rel="alternate" hreflang="nl" href="../nl/contact.html">
+  <link rel="alternate" hreflang="en" href="../en/contact.html">
+  <link rel="alternate" hreflang="x-default" href="../en/contact.html">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#hoofd">Direct naar de inhoud</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <strong>Josie Stargazer</strong>
+        <span class="merk">Helen · Spelen · Delen</span>
+      </a>
+      <nav class="main-nav" aria-label="Hoofdmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="aanbod.html">Aanbod</a></li>
+          <li><a href="over-josie.html">Over Josie</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+      <p class="lang-switch">
+        <span lang="nl">NL</span>
+        <a href="../en/contact.html" data-taal="en" lang="en">EN</a>
+      </p>
+    </div>
+  </header>
+
+  <main id="hoofd" class="wrap">
+    <h1>Contact</h1>
+
+    <section aria-labelledby="kop-gegevens">
+      <h2 id="kop-gegevens">Zo bereik je me</h2>
+      <div class="contact-details">
+        <address>
+          <strong>Josie Stargazer</strong><br>
+          E-mail: <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a><br>
+          Facebook en Instagram: @josiestargazer<br>
+          Betalen: via PayPal of Tikkie
+        </address>
+        <p class="concept-note">
+          Voel je je vrij om contact met me op te nemen ❤
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="kop-formulier">
+      <h2 id="kop-formulier">Wat voor sessie wil je met me plannen?</h2>
+
+      <div class="concept-note" role="note">
+        <strong>Concept — er wordt niets verstuurd.</strong>
+        Na een testdoorgang verschijnt de bevestiging; Josie bevestigt een echte aanvraag later zelf.
+      </div>
+
+      <form class="form-grid" data-conceptformulier data-bedanktpagina="bedankt.html" novalidate>
+        <div>
+          <label for="soort-sessie">Soort sessie <span aria-hidden="true">*</span></label>
+          <select id="soort-sessie" name="soort-sessie" required>
+            <option value="">Kies een soort sessie</option>
+            <option value="reading-videocall">Reading via videocall</option>
+            <option value="reading-vooraf-opgenomen">Reading, vooraf opgenomen video</option>
+            <option value="reading-face-to-face">Reading face to face (Nederland)</option>
+            <option value="meditatie">Meditatie</option>
+            <option value="wandeling">Wandeling met reading/coaching</option>
+            <option value="hoopdance">Hoopdance</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="waar">Waar</label>
+          <select id="waar" name="waar">
+            <option value="online">Online, via videocall</option>
+            <option value="nederland">In Nederland (face to face of wandeling)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="dagdeel">Voorkeursdagdeel</label>
+          <select id="dagdeel" name="dagdeel">
+            <option value="geen-voorkeur">Geen voorkeur</option>
+            <option value="ochtend">Ochtend</option>
+            <option value="middag">Middag</option>
+            <option value="avond">Avond</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="naam">Naam <span aria-hidden="true">*</span></label>
+          <input type="text" id="naam" name="naam" autocomplete="name" required>
+        </div>
+
+        <div>
+          <label for="e-mail">E-mailadres <span aria-hidden="true">*</span></label>
+          <input type="email" id="e-mail" name="e-mail" autocomplete="email" required>
+        </div>
+
+        <div>
+          <label for="notitie">Korte notitie</label>
+          <span class="hint">Zet geen gevoelige persoonsgegevens in dit veld.</span>
+          <textarea id="notitie" name="notitie"></textarea>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="bedrijf">Vul dit veld niet in</label>
+          <input type="text" id="bedrijf" name="bedrijf" tabindex="-1" autocomplete="off" data-honeypot>
+        </div>
+
+        <p class="privacy-check">
+          <input type="checkbox" id="privacy" name="privacy" required>
+          <label for="privacy">
+            Ik ga akkoord met de <a href="privacy.html">privacymelding (concept)</a>. <span aria-hidden="true">*</span>
+          </label>
+        </p>
+
+        <div>
+          <button class="btn" type="submit">Verstuur (concept)</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Copyright 2026 Josie Stargazer – All rights reserved</p>
+      <p><a href="privacy.html">Privacy (concept)</a> · <a href="mailto:stargazerjosie@gmail.com">stargazerjosie@gmail.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>

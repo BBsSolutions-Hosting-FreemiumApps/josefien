@@ -1,0 +1,11 @@
+# Opdrachtbestand voor deze klus — niet committen
+josefien-kernsite-prompt.md
+
+# Geheimen en sleutels — nooit committen
+.env
+.env.*
+*.key
+secrets/
+
+# Zip met bronmateriaal (al uitgepakt naar bron/oude-site/)
+oude-site.zip

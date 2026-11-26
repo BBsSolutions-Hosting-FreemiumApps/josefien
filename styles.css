@@ -1,34 +1,48 @@
 /* ===================================================================
    Josie Stargazer - Readings and Meditation
    Static Stylesheet
-   Color palette: Warm off-white, muted plum, restrained gold
+   Color palette: deep green, warm gold - light and dark theme
    Mobile-first responsive design
    =================================================================== */
 
 /* CSS Custom Properties (Variables) */
 :root {
-  /* Colors - Warm off-white, muted plum, restrained gold */
-  --color-off-white: #faf8f5;
-  --color-warm-white: #f5f2ed;
-  --color-plum-dark: #4a2e48;
-  --color-plum: #6b4a8c;
-  --color-plum-light: #8a6ba8;
-  --color-plum-pale: #c4a8d4;
-  --color-plum-very-pale: #e8d5ff;
+  color-scheme: light;
+
+  /* Theme tokens - light variant */
+  --bg-main: #FAF9F6;
+  --bg-surface: #E4EAE5;
+  --border-subtle: #DCE2DD;
+  --primary-green: #1F4E3D;
+  --accent-gold: #B87D14;
+  --text-main: #18221D;
+  --text-on-dark: #FAF9F6;
+  --text-on-accent: #FFFFFF;
+  --text-on-gold: #FFFFFF;
+  --color-error: #D32F2F;
   
-  --color-gold: #b8860b;
-  --color-gold-light: #daa520;
-  --color-gold-pale: #f4d46c;
-  --color-gold-very-pale: #fff8dc;
+  /* Colors - deep green and warm gold (scale names kept in use) */
+  --color-off-white: #FAF9F6;
+  --color-warm-white: #E4EAE5;
+  --color-plum-dark: #1F4E3D;
+  --color-plum: #2E6B54;
+  --color-plum-light: #4A8C74;
+  --color-plum-pale: #A9CBB9;
+  --color-plum-very-pale: #DCE9E2;
   
-  --color-text: #333333;
-  --color-text-secondary: #555555;
-  --color-text-muted: #777777;
+  --color-gold: #B87D14;
+  --color-gold-light: #D19A2E;
+  --color-gold-pale: #EDD9A3;
+  --color-gold-very-pale: #F9F0D9;
+  
+  --color-text: #18221D;
+  --color-text-secondary: #3E4A44;
+  --color-text-muted: #5D6B61;
   
   /* Background colors */
-  --bg-primary: var(--color-off-white);
-  --bg-secondary: var(--color-warm-white);
-  --bg-card: #ffffff;
+  --bg-primary: var(--bg-main);
+  --bg-secondary: var(--bg-surface);
+  --bg-card: #FFFFFF;
   
   /* Typography */
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
@@ -67,6 +81,51 @@
   /* Focus styles */
   --focus-outline: 3px solid var(--color-plum-light);
   --focus-outline-offset: 2px;
+}
+
+/* ===================================================================
+   Dark theme variant
+   Applied via [data-theme="dark"] on <html> (toggle + localStorage)
+   =================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+  
+  /* Theme tokens - dark variant */
+  --bg-main: #0F241D;
+  --bg-surface: #1B3B30;
+  --border-subtle: #2F5447;
+  --primary-green: #0A1B15;
+  --accent-gold: #E5A93C;
+  --text-main: #F4F1EA;
+  --text-on-dark: #FAF9F6;
+  --text-on-accent: #0F241D;
+  --text-on-gold: #0F241D;
+  --color-error: #F09A8A;
+  
+  --color-off-white: #0F241D;
+  --color-warm-white: #1B3B30;
+  --color-plum-dark: #E8F0EA;
+  --color-plum: #7CC0A4;
+  --color-plum-light: #A9CBB9;
+  --color-plum-pale: #2F5447;
+  --color-plum-very-pale: #1E4035;
+  
+  --color-gold: #E5A93C;
+  --color-gold-light: #F0C46A;
+  --color-gold-pale: #7A5A1C;
+  --color-gold-very-pale: #322A14;
+  
+  --color-text: #F4F1EA;
+  --color-text-secondary: #C6CFC9;
+  --color-text-muted: #9AA8A0;
+  
+  --bg-primary: var(--bg-main);
+  --bg-secondary: var(--bg-surface);
+  --bg-card: #1B3B30;
+  
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
 /* ===================================================================
@@ -172,8 +231,8 @@ a:hover, a:focus {
   top: -100%;
   left: 50%;
   transform: translateX(-50%);
-  background-color: var(--color-plum-dark);
-  color: white;
+  background-color: var(--primary-green);
+  color: var(--text-on-dark);
   padding: var(--space-sm) var(--space-md);
   border-radius: var(--radius-sm);
   z-index: 1000;
@@ -184,7 +243,7 @@ a:hover, a:focus {
 
 .skip-link:focus {
   top: var(--space-sm);
-  color: white;
+  color: var(--text-on-dark);
   outline: none;
 }
 
@@ -198,7 +257,7 @@ a:hover, a:focus {
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .header-container {
@@ -299,6 +358,75 @@ a:hover, a:focus {
 }
 
 /* ===================================================================
+   Theme Toggle (light/dark switch)
+   =================================================================== */
+
+.theme-controls {
+  display: flex;
+  align-items: center;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-full);
+}
+
+.theme-toggle:focus {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-outline-offset);
+}
+
+.theme-toggle-track {
+  position: relative;
+  width: 48px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-plum-very-pale);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5px;
+  transition: background-color var(--transition-normal);
+}
+
+.theme-icon-moon,
+.theme-icon-sun {
+  width: 15px;
+  height: 15px;
+  color: var(--color-plum);
+  z-index: 1;
+  transition: color var(--transition-fast);
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  z-index: 2;
+  transition: transform var(--transition-normal), background-color var(--transition-normal);
+}
+
+[data-theme="dark"] .theme-toggle-knob {
+  transform: translateX(22px);
+  background-color: var(--accent-gold);
+}
+
+[data-theme="dark"] .theme-icon-moon,
+[data-theme="dark"] .theme-icon-sun {
+  color: var(--accent-gold);
+}
+
+/* ===================================================================
    Demo Notice
    =================================================================== */
 
@@ -386,7 +514,7 @@ a:hover, a:focus {
 
 .btn-primary {
   background-color: var(--color-plum);
-  color: white;
+  color: var(--text-on-accent);
 }
 
 .btn-primary:hover,
@@ -401,8 +529,8 @@ a:hover, a:focus {
 
 .btn-secondary:hover,
 .btn-secondary:focus {
-  background-color: var(--color-plum-light);
-  color: white;
+  background-color: var(--color-plum);
+  color: var(--text-on-accent);
 }
 
 .btn-tertiary {
@@ -469,7 +597,7 @@ a:hover, a:focus {
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-subtle);
   transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
@@ -563,7 +691,7 @@ a:hover, a:focus {
   width: 40px;
   height: 40px;
   background-color: var(--color-plum);
-  color: white;
+  color: var(--text-on-accent);
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
@@ -672,12 +800,12 @@ a:hover, a:focus {
 
 .progress-step[aria-current="step"] {
   background-color: var(--color-plum);
-  color: white;
+  color: var(--text-on-accent);
 }
 
 .progress-step.completed {
   background-color: var(--color-gold);
-  color: white;
+  color: var(--text-on-gold);
 }
 
 .progress-line {
@@ -730,7 +858,7 @@ a:hover, a:focus {
   width: 32px;
   height: 32px;
   background-color: var(--color-plum);
-  color: white;
+  color: var(--text-on-accent);
   border-radius: var(--radius-full);
   display: flex;
   align-items: center;
@@ -764,7 +892,7 @@ a:hover, a:focus {
 
 .error-message {
   display: block;
-  color: #d32f2f;
+  color: var(--color-error);
   font-size: 0.875rem;
   margin-top: var(--space-xs);
   min-height: 1.25rem;
@@ -773,11 +901,12 @@ a:hover, a:focus {
 .text-input {
   width: 100%;
   padding: var(--space-sm) var(--space-md);
-  border: 1px solid #cccccc;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
   font-size: 1rem;
   color: var(--color-text);
+  background-color: var(--bg-card);
   transition: border-color var(--transition-fast);
 }
 
@@ -788,22 +917,22 @@ a:hover, a:focus {
 }
 
 .text-input::placeholder {
-  color: #999999;
+  color: var(--color-text-muted);
 }
 
 .text-input.error {
-  border-color: #d32f2f;
+  border-color: var(--color-error);
 }
 
 .select-input {
   width: 100%;
   padding: var(--space-sm) var(--space-md);
-  border: 1px solid #cccccc;
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
   font-size: 1rem;
   color: var(--color-text);
-  background-color: white;
+  background-color: var(--bg-card);
   cursor: pointer;
   transition: border-color var(--transition-fast);
 }
@@ -815,7 +944,7 @@ a:hover, a:focus {
 }
 
 .select-input.error {
-  border-color: #d32f2f;
+  border-color: var(--color-error);
 }
 
 /* Radio Group */
@@ -977,7 +1106,7 @@ input[type="radio"] {
 }
 
 .sample-confirmation {
-  background-color: white;
+  background-color: var(--bg-card);
   border: 1px solid var(--color-plum-very-pale);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
@@ -1205,8 +1334,8 @@ input[type="radio"] {
    =================================================================== */
 
 .footer {
-  background-color: var(--color-plum-dark);
-  color: white;
+  background-color: var(--primary-green);
+  color: var(--text-on-dark);
   padding: var(--space-2xl) 0 var(--space-xl);
   margin-top: auto;
 }
@@ -1253,7 +1382,7 @@ input[type="radio"] {
 }
 
 .footer-nav-list a {
-  color: white;
+  color: var(--text-on-dark);
   font-weight: 500;
   padding: var(--space-xs) 0;
 }

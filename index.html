@@ -7,6 +7,17 @@
   <meta name="description" content="Josie Stargazer - Readings and meditation sessions at your pace. Video call, prerecorded, or face-to-face in the Netherlands.">
   <title>Josie Stargazer - Readings and Meditation</title>
   
+  <!-- Apply the saved theme before first render to avoid a flash of the wrong theme -->
+  <script>
+    (function () {
+      try {
+        if (window.localStorage.getItem('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  
   <!-- Preload critical assets -->
   <link rel="preload" href="styles.css" as="style">
   <link rel="preload" href="app.js" as="script">
@@ -78,6 +89,20 @@
           <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </nav>
+      <div class="theme-controls">
+        <button type="button" class="theme-toggle" role="switch" aria-checked="false" aria-label="Switch to dark mode">
+          <span class="theme-toggle-track" aria-hidden="true">
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <span class="theme-toggle-knob"></span>
+          </span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -101,15 +126,15 @@
           <svg class="portrait-placeholder" viewBox="0 0 300 400" aria-hidden="true" role="img" alt="">
             <defs>
               <linearGradient id="portraitGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#e8d5ff"/>
-                <stop offset="50%" style="stop-color:#d4b8ff"/>
-                <stop offset="100%" style="stop-color:#c49cff"/>
+                <stop offset="0%" style="stop-color:#DCE9E2"/>
+                <stop offset="50%" style="stop-color:#A9CBB9"/>
+                <stop offset="100%" style="stop-color:#7FB89E"/>
               </linearGradient>
             </defs>
             <circle cx="150" cy="120" r="60" fill="url(#portraitGrad)" opacity="0.7"/>
             <ellipse cx="150" cy="200" rx="80" ry="100" fill="url(#portraitGrad)" opacity="0.5"/>
             <rect x="120" y="280" width="60" height="120" fill="url(#portraitGrad)" opacity="0.4"/>
-            <text x="150" y="240" text-anchor="middle" fill="#6b4a8c" font-size="16" font-family="serif">[OWNER-APPROVED PORTRAIT]</text>
+            <text x="150" y="240" text-anchor="middle" fill="#1F4E3D" font-size="16" font-family="serif">[OWNER-APPROVED PORTRAIT]</text>
           </svg>
         </div>
       </div>
@@ -243,12 +268,12 @@
             <svg class="image-placeholder" viewBox="0 0 400 300" aria-hidden="true" role="img" alt="">
               <defs>
                 <linearGradient id="imageGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" style="stop-color:#f0e8ff"/>
-                  <stop offset="100%" style="stop-color:#d8c8ff"/>
+                  <stop offset="0%" style="stop-color:#EAF1EC"/>
+                  <stop offset="100%" style="stop-color:#BFD6C8"/>
                 </linearGradient>
               </defs>
               <rect x="50" y="50" width="300" height="200" rx="10" fill="url(#imageGrad)" opacity="0.6"/>
-              <text x="200" y="160" text-anchor="middle" fill="#6b4a8c" font-size="14" font-family="serif">[OWNER-LICENSED IMAGE]</text>
+              <text x="200" y="160" text-anchor="middle" fill="#1F4E3D" font-size="14" font-family="serif">[OWNER-LICENSED IMAGE]</text>
             </svg>
           </div>
         </div>
@@ -643,5 +668,6 @@
 
   <script src="config.example.js"></script>
   <script src="app.js"></script>
+  <script src="theme.js"></script>
 </body>
 </html>

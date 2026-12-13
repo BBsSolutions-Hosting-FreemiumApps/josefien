@@ -112,17 +112,6 @@ a:hover {
   left: 0.75rem;
 }
 
-/* Demo / Concept Banner */
-.demo-banner {
-  padding: 0.55rem 1rem;
-  background: var(--plum-soft);
-  border-bottom: 1px solid var(--border);
-  color: var(--plum-dark);
-  font-size: 0.875rem;
-  text-align: center;
-  font-weight: 600;
-}
-
 .container {
   width: min(100% - 2rem, var(--max-width));
   margin-inline: auto;
